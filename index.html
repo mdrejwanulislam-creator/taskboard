@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Kanban Board</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="header-left">
+            <h1>Kanban Pro</h1>
+            <span id="task-counter" class="badge-counter">Tasks: 0</span>
+        </div>
+        <div class="header-controls">
+            <label for="priority-filter">Filter by Priority: </label>
+            <select id="priority-filter">
+                <option value="all">All Priorities</option>
+                <option value="high">🔴 High</option>
+                <option value="medium">🟡 Medium</option>
+                <option value="low">🟢 Low</option>
+            </select>
+        </div>
+    </header>
+
+    <main class="board">
+        <section id="todo" class="column column-todo">
+            <div class="column-header">
+                <h2>To Do</h2>
+            </div>
+            <ul class="task-list"></ul>
+            <button class="add-btn" onclick="openModal('todo')">+ Add New Task</button>
+        </section>
+
+        <section id="inprogress" class="column column-inprogress">
+            <div class="column-header">
+                <h2>In Progress</h2>
+            </div>
+            <ul class="task-list"></ul>
+            <button class="add-btn" onclick="openModal('inprogress')">+ Add New Task</button>
+        </section>
+
+        <section id="done" class="column column-done">
+            <div class="column-header">
+                <h2>Done</h2>
+            </div>
+            <ul class="task-list"></ul>
+            <button id="clear-done" class="clear-btn">Clear All Done</button>
+        </section>
+    </main>
+
+    <div id="task-modal" class="modal is-hidden">
+        <div class="modal-content">
+            <h3 id="modal-title">Create New Task</h3>
+            
+            <label>Task Title</label>
+            <input type="text" id="task-title" placeholder="e.g. Redesign the homepage...">
+            
+            <label>Description</label>
+            <textarea id="task-desc" placeholder="Write detailed instructions here..." rows="4"></textarea>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Priority</label>
+                    <select id="task-priority">
+                        <option value="low">Low</option>
+                        <option value="medium">Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Due Date</label>
+                    <input type="date" id="task-date">
+                </div>
+            </div>
+
+            <div class="form-group" style="margin-top: 15px;">
+                <label>Column Status</label>
+                <select id="task-status">
+                    <option value="todo">To Do</option>
+                    <option value="inprogress">In Progress</option>
+                    <option value="done">Done</option>
+                </select>
+            </div>
+
+            <div class="modal-btns">
+                <button id="save-task" class="save-btn">Save Task</button>
+                <button id="cancel-task" class="cancel-btn">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="taskmanager.js"></script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+/* Core Styling */
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+body { background: #f0f2f5; color: #1e293b; padding: 30px; }
+
+/* Header */
+header { 
+    display: flex; justify-content: space-between; align-items: center; 
+    background: #ffffff; padding: 20px 30px; border-radius: 12px; 
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 30px; 
+}
+header h1 { font-size: 2.2rem; color: #0f172a; margin-right: 20px; display: inline-block; }
+.badge-counter { background: #2563eb; color: white; padding: 6px 15px; border-radius: 20px; font-weight: bold; font-size: 1.1rem; }
+select { padding: 10px; font-size: 1rem; border-radius: 8px; border: 1px solid #cbd5e1; outline: none; cursor: pointer;}
+select:focus { border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2); }
+
+/* Board & Columns */
+.board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; max-width: 1400px; margin: 0 auto; }
+.column { 
+    background: #f8fafc; border-radius: 12px; padding: 20px; 
+    display: flex; flex-direction: column; min-height: 650px; 
+    box-shadow: 0 4px 6px rgba(0,0,0,0.03); 
+    border-top: 6px solid #ccc; /* Default top border */
+}
+
+/* Distinct Column Colors */
+.column-todo { border-top-color: #3b82f6; background: #eff6ff; }
+.column-inprogress { border-top-color: #f59e0b; background: #fffbeb; }
+.column-done { border-top-color: #10b981; background: #ecfdf5; }
+
+.column-header h2 { font-size: 1.4rem; margin-bottom: 15px; color: #334155; }
+.task-list { list-style: none; flex-grow: 1; min-height: 50px; }
+
+/* Task Card Base & Entrance Animation */
+@keyframes slideInFade {
+    from { opacity: 0; transform: translateY(-15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.task-card { 
+    background: white; padding: 20px; border-radius: 10px; 
+    margin-bottom: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+    transition: opacity 0.4s ease, transform 0.4s ease, box-shadow 0.2s ease;
+    animation: slideInFade 0.4s ease forwards;
+    border-left: 6px solid #cbd5e1; /* Default border */
+}
+.task-card:hover { box-shadow: 0 6px 15px rgba(0,0,0,0.1); transform: translateY(-2px); }
+
+/* Exit Animations */
+.task-card.fade-out { opacity: 0; transform: scale(0.85); pointer-events: none; }
+.is-hidden { display: none !important; }
+
+/* Dynamic Priority Colors applied via JS */
+.task-card[data-priority="high"] { border-left-color: #ef4444; }
+.task-card[data-priority="medium"] { border-left-color: #f59e0b; }
+.task-card[data-priority="low"] { border-left-color: #10b981; }
+
+/* Typography inside Cards */
+.task-card h4 { font-size: 1.25rem; margin-bottom: 10px; color: #0f172a; cursor: pointer; }
+.task-card p { font-size: 1rem; color: #475569; margin-bottom: 12px; line-height: 1.5; }
+.date-text { font-size: 0.85rem; color: #64748b; margin-bottom: 15px; display: block; font-weight: 500; }
+
+/* Badges */
+.badge { font-size: 0.8rem; text-transform: uppercase; padding: 4px 10px; border-radius: 6px; font-weight: bold; margin-right: 10px; }
+.high { background: #fee2e2; color: #b91c1c; }
+.medium { background: #fef3c7; color: #b45309; }
+.low { background: #d1fae5; color: #047857; }
+
+/* Global Button Click Animations */
+button { transition: transform 0.1s ease, background-color 0.2s ease; }
+button:active { transform: scale(0.93) !important; }
+
+/* Card Action Buttons */
+.card-actions { display: flex; gap: 8px; margin-top: 15px; flex-wrap: wrap;}
+.btn-edit, .btn-delete, .btn-complete { 
+    padding: 8px 12px; border: none; border-radius: 6px; 
+    cursor: pointer; font-size: 0.85rem; font-weight: 600; 
+}
+.btn-complete { background: #10b981; color: white; flex-grow: 1; }
+.btn-complete:hover { background: #059669; }
+.btn-edit { background: #f1f5f9; color: #334155; }
+.btn-edit:hover { background: #e2e8f0; }
+.btn-delete { background: #fee2e2; color: #dc2626; }
+.btn-delete:hover { background: #fecaca; }
+
+/* Add/Clear Buttons */
+.add-btn, .clear-btn { 
+    padding: 15px; font-size: 1rem; border: none; border-radius: 8px; 
+    cursor: pointer; width: 100%; font-weight: bold; margin-top: 15px; 
+}
+.add-btn { background: #ffffff; color: #475569; border: 2px dashed #cbd5e1; }
+.add-btn:hover { border-color: #94a3b8; background: #f8fafc; }
+.clear-btn { background: #ef4444; color: white; box-shadow: 0 4px 6px rgba(239, 68, 68, 0.3); }
+.clear-btn:hover { background: #dc2626; }
+
+/* Modal Settings */
+.modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.7); display: flex; justify-content: center; align-items: center; z-index: 1000; backdrop-filter: blur(4px); }
+.modal-content { background: white; padding: 40px; border-radius: 16px; width: 500px; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1); }
+.modal-content h3 { font-size: 1.8rem; margin-bottom: 25px; color: #0f172a;}
+.modal-content label { font-weight: 600; margin-bottom: 8px; display: block; margin-top: 15px; color: #334155;}
+.modal-content input[type="text"], .modal-content textarea, .modal-content select, .modal-content input[type="date"] { 
+    width: 100%; padding: 12px; font-size: 1rem; border: 1px solid #cbd5e1; border-radius: 8px; outline: none; transition: border-color 0.2s;
+}
+.modal-content input[type="text"]:focus, .modal-content textarea:focus { border-color: #3b82f6; }
+.form-row { display: flex; gap: 15px; }
+.form-group { flex: 1; }
+.modal-btns { display: flex; justify-content: flex-end; gap: 15px; margin-top: 35px; }
+.save-btn, .cancel-btn { padding: 12px 25px; font-size: 1rem; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
+.save-btn { background: #3b82f6; color: white; }
+.save-btn:hover { background: #2563eb; }
+.cancel-btn { background: #f1f5f9; color: #475569; }
+.cancel-btn:hover { background: #e2e8f0; }
+.inline-edit-input { font-size: 1.25rem; font-weight: bold; padding: 5px; width: 100%; margin-bottom: 10px; border: 2px solid #3b82f6; border-radius: 6px; outline: none; }
